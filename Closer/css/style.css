@@ -1,0 +1,1663 @@
+/* =========================
+   1. 기본 · 헤더
+   ========================= */
+
+/* 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FFF9E8;
+    color: #655747;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* 화면 전환 (보이지 않게) */
+.hidden {
+    display: none !important;
+}
+
+/* 메인 영역 */
+main {
+    max-width: 600px;
+    margin: 65px auto 0;
+}
+
+/* 상단 로고 */
+header {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header span {
+    font-size: 13px;
+    color: #A68B6D;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* 언어 선택 */
+.language-select {
+    padding: 9px 12px;
+    border: 1px solid #FFE08A;
+    border-radius: 20px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 로그인 버튼 (로그인 전) */
+#go-login-home {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #FFE08A;
+    color: #655747;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#go-login-home:hover {
+    background-color: #FFC58F;
+}
+
+/* 설정 버튼 (로그인 후) */
+.settings-button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFE08A;
+    color: #655747;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.settings-button:hover {
+    background-color: #FFC58F;
+}
+
+/* 작은 버튼 공통 */
+.small-button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 16px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.small-button:hover {
+    background-color: #FFF0B8;
+}
+
+.small-button.save {
+    background-color: #F4A878;
+}
+
+/* 하단 문구 */
+footer {
+    text-align: center;
+    margin-top: 45px;
+    color: #A68B6D;
+    font-size: 12px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+    body {
+        padding: 25px 18px;
+    }
+
+    main {
+        margin-top: 55px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .language-select,
+    #go-login-home {
+        padding: 8px 12px;
+    }
+}
+
+
+/* =========================
+   2. 메인 화면
+   ========================= */
+
+/* 첫 인사말 */
+.intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.intro h2 {
+    font-size: 34px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #A68B6D;
+    font-size: 14px;
+}
+
+/* 공간 전환 */
+.space-select {
+    max-width: 100%;
+    margin-bottom: 14px;
+    padding: 7px 30px 7px 14px;
+    border: none;
+    border-radius: 20px;
+    background-color: #FFF0B8;
+    color: #8B704E;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.space-select:hover {
+    background-color: #FFE08A;
+}
+
+@media (max-width: 480px) {
+    .intro h2 {
+        font-size: 28px;
+    }
+}
+
+/* ----- 멤버 카드 ----- */
+
+/* 프로필 카드 */
+/* 멤버 수에 맞춰 칸이 자동으로 나뉨 (2명이면 2칸, 3명이면 3칸 ...) */
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.profile {
+    padding: 28px 15px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* 카드 색 (멤버 순서대로 돌아가며 사용) */
+.tone-0 { background-color: #FFF0B8; }
+.tone-1 { background-color: #FFE9D6; }
+.tone-2 { background-color: #FFF4CF; }
+.tone-3 { background-color: #FFDDC4; }
+
+/* 프로필 이미지 */
+.avatar {
+    position: relative;      /* 접속 상태 점(.presence-dot)의 기준 */
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    background-color: #FFE08A;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+}
+
+.tone-1 .avatar { background-color: #FFC58F; }
+.tone-2 .avatar { background-color: #FFE08A; }
+.tone-3 .avatar { background-color: #F4A878; }
+
+/* 프로필 정보 */
+/* 카드끼리 줄 위치가 같도록 줄 높이를 고정 ('나' 배지, 한글/영문 글꼴 차이와 상관없이) */
+.profile h3 {
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 6px;
+}
+
+.profile p {
+    font-size: 11px;
+    margin-bottom: 15px;
+    color: #A68B6D;
+}
+
+.profile strong {
+    font-size: 22px;
+}
+
+.profile .city {
+    letter-spacing: 0.5px;
+    line-height: 16px;
+}
+
+.profile .local-time {
+    display: block;
+}
+
+.profile.me {
+    box-shadow: inset 0 0 0 2px #FFE08A;
+}
+
+.me-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background-color: #F4A878;
+    font-size: 10px;
+    line-height: 14px;
+    /* 이름 줄(24px) 가운데에 오도록: 높이 18px + 위 여백 3px (줄 높이를 늘리지 않음) */
+    vertical-align: top;
+    margin-top: 3px;
+}
+
+.profile .time-diff {
+    display: block;
+    min-height: 16px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #A68B6D;
+}
+
+/* 접속 상태 */
+/* 아바타 오른쪽 아래의 점: 기본은 회색, 접속 중이면 초록 */
+.presence-dot {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #FFF9E8;
+    border-radius: 50%;
+    background-color: #CFC4B4;
+}
+
+.presence-dot.online {
+    background-color: #7CC47F;
+}
+
+.profile .presence-text {
+    display: block;
+    min-height: 15px;
+    line-height: 15px;
+    margin: -2px 0 6px;
+    font-size: 11px;
+    color: #A68B6D;
+}
+
+.profile .presence-text.online {
+    color: #4E9A52;
+    font-weight: bold;
+}
+
+/* 오늘 기분 */
+.profile .mood {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 4px 10px;
+    border: 1px solid transparent;   /* 내 카드의 버튼(테두리 있음)과 높이를 맞춤 */
+    border-radius: 12px;
+    line-height: 1.4;
+    background-color: rgba(255, 249, 232, 0.8);
+    font-size: 12px;
+}
+
+/* 기분을 안 정한 사람: 보이지 않게만 하고 자리는 남김 (카드끼리 줄이 맞도록) */
+.profile .mood.empty:not(.mood-button) {
+    visibility: hidden;
+}
+
+.profile .mood-button {
+    border: 1px dashed #F4A878;
+    color: #655747;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.profile .mood-button:not(.empty) {
+    border-style: solid;
+    border-color: #FFC58F;
+}
+
+.profile .mood-button:hover {
+    background-color: #FFFFFF;
+}
+
+/* 다가오는 공휴일 */
+.profile .holiday {
+    margin: 10px 0 0;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 249, 232, 0.8);
+    font-size: 11px;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.profile .holiday span {
+    display: block;
+}
+
+.profile .holiday .holiday-days {
+    margin-top: 2px;
+    font-weight: 700;
+    color: #F4A878;
+}
+
+.profile .holiday.today .holiday-days {
+    color: #FFFFFF;
+}
+
+.profile .holiday.today {
+    background-color: #F4A878;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* 프로필 카드 내부 날씨 */
+.weather-info {
+    border-top: 1px solid rgba(101, 87, 71, 0.15);
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.weather-info .weather-icon {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.profile .weather-info strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.weather-info span {
+    font-size: 12px;
+    color: #A68B6D;
+}
+
+/* 아직 혼자일 때 보이는 초대 카드 */
+.invite-card {
+    background-color: transparent;
+    border: 2px dashed #FFE08A;
+}
+
+.invite-card .avatar {
+    background-color: #FFF0B8;
+}
+
+.invite-card .invite-card-code {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 480px) {
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+    }
+
+    .profile {
+        padding: 23px 10px;
+    }
+
+    .profile strong {
+        font-size: 19px;
+    }
+}
+
+/* 화면이 아주 좁을 때 */
+@media (max-width: 360px) {
+    .intro h2 {
+        font-size: 25px;
+    }
+
+    .profile strong {
+        font-size: 17px;
+    }
+
+    .profile p {
+        font-size: 10px;
+    }
+}
+
+/* ----- 기분 고르는 창 ----- */
+.mood-picker {
+    position: absolute;
+    z-index: 70;
+    width: 290px;
+    padding: 14px;
+    border-radius: 18px;
+    background-color: #FFF9E8;
+    box-shadow: 0 10px 28px rgba(101, 87, 71, 0.25);
+    text-align: center;
+}
+
+.mood-picker-title {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.mood-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 2px;
+    border: none;
+    border-radius: 12px;
+    background-color: #FFF0B8;
+    color: #655747;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.25;
+    word-break: keep-all;     /* "보고 싶어요"가 글자 중간에서 끊기지 않게 */
+    cursor: pointer;
+}
+
+.mood-option:hover {
+    background-color: #FFE08A;
+}
+
+.mood-emoji {
+    font-size: 22px;
+}
+
+/* ----- 3D 지구본 ----- */
+.globe-section {
+    margin-top: 25px;
+    padding: 20px 0 14px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 45%, #FFF0B8 0%, #FFF9E8 70%);
+    text-align: center;
+}
+
+.globe-section .section-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.globe {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    touch-action: none;      /* 휴대폰에서 드래그할 때 화면이 같이 스크롤되지 않게 */
+    cursor: grab;
+}
+
+.globe:active {
+    cursor: grabbing;
+}
+
+.globe canvas {
+    display: block;
+}
+
+.globe-hint {
+    font-size: 11px;
+    color: #A68B6D;
+}
+
+/* 핀 위의 이름표 (globe.js 에서 위치를 계속 옮김) */
+.globe-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.globe-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 4px 9px;
+    border-radius: 10px;
+    background-color: rgba(255, 249, 232, 0.92);
+    box-shadow: 0 2px 6px rgba(101, 87, 71, 0.18);
+    white-space: nowrap;
+    text-align: center;
+    transition: opacity 0.2s;
+}
+
+.globe-label strong {
+    display: block;
+    font-size: 12px;
+}
+
+.globe-label span {
+    display: block;
+    font-size: 10px;
+    color: #A68B6D;
+}
+
+.globe-label.me {
+    background-color: rgba(255, 224, 138, 0.95);
+}
+
+.globe-label.online strong::after {
+    content: " ●";
+    color: #7CC47F;
+    font-size: 9px;
+}
+
+/* 지구 뒤편에 있으면 숨김 */
+.globe-label.behind {
+    opacity: 0;
+}
+
+@media (max-width: 480px) {
+    .globe {
+        height: 280px;
+    }
+}
+
+/* ----- 통화 가능 시간 ----- */
+.call-status {
+    background-color: #FFF0B8;
+    border-radius: 20px;
+    text-align: center;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.call-status .section-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.call-status h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.call-status p:last-child {
+    font-size: 13px;
+    color: #A68B6D;
+}
+
+/* ----- 다음 만남 ----- */
+.countdown {
+    background-color: #FFE08A;
+    border-radius: 20px;
+    text-align: center;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.countdown p {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.countdown h2 {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.countdown span {
+    font-size: 13px;
+}
+
+.countdown .meeting-message {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8B704E;
+}
+
+.countdown .section-label {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 만남 날짜 설정 */
+.countdown #meeting-edit-button {
+    margin-top: 14px;
+}
+
+.meeting-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.meeting-form input[type="date"] {
+    padding: 7px 10px;
+    border: 1px solid #FFC58F;
+    border-radius: 12px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-family: inherit;
+}
+
+
+/* =========================
+   3. 공유 게시판
+   ========================= */
+
+.board {
+    margin-top: 25px;
+}
+
+.board .section-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.board-title {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* 글쓰기 영역 */
+.post-form {
+    background-color: #FFF0B8;
+    border-radius: 20px;
+    padding: 18px;
+}
+
+.post-form textarea,
+.post-edit textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 14px;
+    border: 1px solid #FFE08A;
+    border-radius: 12px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+}
+
+.post-form textarea:focus,
+.post-edit textarea:focus {
+    border-color: #F4A878;
+}
+
+.post-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* 파일 선택 버튼 */
+.file-label {
+    padding: 9px 14px;
+    border-radius: 20px;
+    background-color: #FFE08A;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.file-label:hover {
+    background-color: #FFC58F;
+}
+
+.file-label input[type="file"] {
+    display: none;
+}
+
+.post-length {
+    margin-left: auto;
+    font-size: 12px;
+    color: #A68B6D;
+}
+
+#post-submit {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 20px;
+    background-color: #F4A878;
+    color: #655747;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#post-submit:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* 사진 미리보기 */
+.image-preview {
+    position: relative;
+    margin-top: 12px;
+    display: inline-block;
+}
+
+.image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 12px;
+}
+
+.preview-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(101, 87, 71, 0.75);
+    color: #FFF9E8;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* 게시글 목록 */
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.post-card {
+    background-color: #FFFFFF;
+    border: 1px solid #FFF0B8;
+    border-radius: 20px;
+    padding: 18px;
+}
+
+.post-card.mine {
+    border-color: #FFE08A;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.post-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #FFE08A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.post-card:not(.mine) .post-avatar {
+    background-color: #FFC58F;
+}
+
+.post-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-author {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.post-date {
+    font-size: 11px;
+    color: #A68B6D;
+}
+
+.post-buttons {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+}
+
+.post-buttons button,
+.post-edit-buttons button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 14px;
+    background-color: #FFF9E8;
+    color: #8B704E;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.post-buttons button:hover {
+    background-color: #FFF0B8;
+}
+
+.post-buttons .delete-button:hover {
+    background-color: #FFE9D6;
+    color: #C9764A;
+}
+
+.post-content {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-top: 12px;
+    cursor: zoom-in;
+}
+
+/* 수정 모드 */
+.post-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.post-edit-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.post-edit-options .file-name {
+    color: #A68B6D;
+}
+
+.post-edit-options label.remove-check {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.post-edit-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.post-edit-buttons .save-button {
+    background-color: #F4A878;
+    color: #655747;
+}
+
+.post-empty {
+    text-align: center;
+    font-size: 13px;
+    color: #A68B6D;
+    margin-top: 25px;
+}
+
+/* 사진 크게 보기 */
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(60, 50, 40, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+    cursor: zoom-out;
+}
+
+.image-viewer img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .post-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .post-length {
+        order: -1;
+        width: 100%;
+        text-align: right;
+    }
+
+    #post-submit {
+        margin-left: auto;
+    }
+
+    .post-card {
+        padding: 15px;
+    }
+}
+
+
+/* =========================
+   4. 채팅
+   ========================= */
+
+/* 오른쪽 아래 채팅 버튼 */
+.chat-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 40;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background-color: #F4A878;
+    font-size: 26px;
+    box-shadow: 0 6px 18px rgba(101, 87, 71, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.chat-button:hover {
+    transform: scale(1.06);
+}
+
+.chat-button.chat-open {
+    background-color: #FFC58F;
+}
+
+/* 읽지 않은 메시지 수 */
+.chat-unread {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border: 2px solid #FFF9E8;
+    border-radius: 11px;
+    background-color: #E0684B;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+}
+
+/* 채팅 창 */
+.chat-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 92px;
+    z-index: 45;
+    width: min(370px, calc(100vw - 44px));
+    height: min(540px, calc(100vh - 130px));
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    background-color: #FFF9E8;
+    box-shadow: 0 12px 32px rgba(101, 87, 71, 0.25);
+    overflow: hidden;
+    animation: chat-in 0.18s ease-out;
+}
+
+@keyframes chat-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    background-color: #FFE08A;
+}
+
+.chat-header h2 {
+    font-size: 18px;
+}
+
+.chat-online-count {
+    font-size: 12px;
+    color: #8B704E;
+}
+
+/* 메시지 목록 */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chat-empty {
+    margin: auto;
+    font-size: 13px;
+    color: #A68B6D;
+    text-align: center;
+}
+
+.chat-date {
+    align-self: center;
+    margin: 10px 0 4px;
+    padding: 3px 12px;
+    border-radius: 12px;
+    background-color: #FFF0B8;
+    font-size: 11px;
+    color: #8B704E;
+}
+
+.chat-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 85%;
+}
+
+.chat-message.mine {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.chat-author {
+    margin: 4px 0 3px 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* 말풍선 + 시간 */
+.chat-line {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.chat-message.mine .chat-line {
+    flex-direction: row-reverse;
+}
+
+.chat-bubble {
+    padding: 9px 13px;
+    border-radius: 16px 16px 16px 4px;
+    background-color: #FFF0B8;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.chat-message.mine .chat-bubble {
+    border-radius: 16px 16px 4px 16px;
+    background-color: #FFC58F;
+}
+
+/* 시간 + 읽음 표시 (말풍선 옆에 세로로) */
+.chat-meta {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+}
+
+.chat-message.mine .chat-meta {
+    align-items: flex-end;
+}
+
+.chat-time {
+    font-size: 10px;
+    color: #A68B6D;
+}
+
+/* 안 읽은 사람 수 (숫자) */
+.chat-read {
+    font-size: 11px;
+    font-weight: bold;
+    color: #E0A23A;
+    cursor: default;
+}
+
+.chat-read:empty {
+    display: none;
+}
+
+/* 모두 읽음 */
+.chat-read.all-read {
+    font-weight: normal;
+    color: #A68B6D;
+}
+
+/* 입력창 */
+.chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #FFF0B8;
+    background-color: #FFFFFF;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-height: 40px;
+    max-height: 110px;
+    padding: 10px 12px;
+    border: 1px solid #FFE08A;
+    border-radius: 14px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    overflow-y: hidden;
+    outline: none;
+}
+
+.chat-form textarea:focus {
+    border-color: #F4A878;
+}
+
+.chat-form button {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 14px;
+    background-color: #F4A878;
+    color: #655747;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.chat-form button:disabled {
+    opacity: 0.6;
+}
+
+/* 휴대폰: 채팅 창을 화면 전체로 */
+@media (max-width: 480px) {
+    .chat-button {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .chat-panel {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        z-index: 60;
+    }
+}
+
+
+/* =========================
+   5. 설정 패널
+   ========================= */
+
+/* 패널이 열려 있는 동안 뒤 화면은 스크롤 안 되게 */
+body.no-scroll {
+    overflow: hidden;
+}
+
+.settings-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(101, 87, 71, 0.35);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.settings-drawer {
+    width: min(360px, 100%);
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px 20px;
+    background-color: #FFF9E8;
+    box-shadow: -8px 0 24px rgba(101, 87, 71, 0.15);
+    animation: drawer-in 0.2s ease-out;
+}
+
+@keyframes drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.settings-header h2 {
+    font-size: 22px;
+}
+
+.settings-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFF0B8;
+    color: #655747;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.settings-section {
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background-color: #FFF0B8;
+}
+
+.settings-section .section-label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #8B704E;
+    margin-bottom: 12px;
+}
+
+.settings-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.settings-profile .avatar {
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.settings-profile strong {
+    display: block;
+    font-size: 16px;
+}
+
+.settings-profile span {
+    font-size: 12px;
+    color: #A68B6D;
+}
+
+.settings-space-name {
+    display: block;
+    font-size: 17px;
+}
+
+/* 설정 항목 한 줄 (내 도시 변경, 공간 나가기, 로그아웃) */
+.settings-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.settings-section > .settings-row:first-child {
+    margin-top: 0;
+}
+
+.settings-row:hover {
+    background-color: #FFFFFF;
+}
+
+.settings-row.danger {
+    color: #C9764A;
+}
+
+.settings-row.danger:hover {
+    background-color: #FFE9D6;
+}
+
+/* 초대코드 */
+.invite-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: #FFF9E8;
+}
+
+.invite-box span {
+    font-size: 12px;
+    color: #A68B6D;
+}
+
+.invite-box strong {
+    flex: 1;
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.invite-box .small-button {
+    background-color: #FFE08A;
+}
+
+.space-members-count {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #A68B6D;
+}
+
+@media (max-width: 480px) {
+    .invite-box strong {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================
+   6. 도시 설정 / 공간 만들기·참여하기
+   ========================= */
+
+.search-box {
+    flex-direction: row !important;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-box button {
+    margin-top: 0 !important;
+    padding: 0 18px !important;
+    white-space: nowrap;
+}
+
+.city-results {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.city-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid #FFE08A;
+    border-radius: 12px;
+    background-color: #FFF9E8;
+    color: #655747;
+    text-align: left;
+    cursor: pointer;
+}
+
+.city-item:hover {
+    border-color: #F4A878;
+    background-color: #FFFFFF;
+}
+
+.city-item strong {
+    font-size: 15px;
+}
+
+.city-item span {
+    font-size: 12px;
+}
+
+.city-item small {
+    font-size: 11px;
+    color: #A68B6D;
+}
+
+.setup-message {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #A68B6D;
+}
+
+.setup-card {
+    padding: 18px;
+    border-radius: 16px;
+    background-color: #FFF9E8;
+    text-align: left;
+}
+
+.setup-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.setup-card input {
+    background-color: #FFFFFF !important;
+}
+
+.code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    font-size: 18px !important;
+}
+
+.setup-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    color: #A68B6D;
+    font-size: 12px;
+}
+
+.setup-divider::before,
+.setup-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: rgba(101, 87, 71, 0.15);
+}
+
+.back-link {
+    margin-top: 20px;
+    border: none;
+    background: none;
+    color: #8B704E;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 현재 위치로 찾기 */
+.gps-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px dashed #F4A878;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #655747;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.gps-button:hover {
+    background-color: #FFF9E8;
+}
+
+.gps-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.gps-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #A68B6D;
+}
+
+.setup-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+/* =========================
+   7. 로그인 / 회원가입
+   ========================= */
+
+.auth-screen {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 35px 25px;
+    background-color: #FFF0B8;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.auth-screen h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.auth-screen > p {
+    color: #A68B6D;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.auth-screen form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-screen input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #FFE08A;
+    border-radius: 10px;
+    background-color: #FFF9E8;
+    color: #655747;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-screen input:focus {
+    border-color: #F4A878;
+}
+
+.auth-screen form button {
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background-color: #F4A878;
+    color: #655747;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-screen > p button,
+.back-home {
+    border: none;
+    background: none;
+    color: #8B704E;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-home {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.id-check-box {
+    display: flex;
+    gap: 8px;
+}
+
+.id-check-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+.id-check-box button {
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: #FFE08A;
+    color: #655747;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#id-check-message {
+    font-size: 12px;
+    text-align: left;
+    margin-top: -5px;
+}

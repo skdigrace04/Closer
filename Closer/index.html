@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closer - Our Little Space</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!--
+    data-i18n="키"             → 글자를 현재 언어로 바꿈 (i18n.js)
+    data-i18n-placeholder="키" → placeholder를 현재 언어로 바꿈
+    data-i18n-html="키"        → <br>이 들어간 문장
+-->
+
+<body>
+
+    <!-- 상단 로고 -->
+    <header>
+        <div class="logo">
+            <h1>Closer ☀</h1>
+            <span data-i18n="header.tagline">Our little space</span>
+        </div>
+
+        <div class="header-buttons">
+            <!-- 언어 선택 (항목은 i18n.js에서 채움) -->
+            <select id="language-select" class="language-select" aria-label="Language"></select>
+
+            <button type="button" id="go-login-home" data-i18n="header.login">Log in</button>
+
+            <!-- 로그인하면 보이는 설정 버튼 -->
+            <button type="button" id="settings-button" class="settings-button hidden" data-i18n-aria="settings.title">⚙</button>
+        </div>
+    </header>
+
+    <!-- 설정 패널 (오른쪽에서 열림) -->
+    <div id="settings-panel" class="settings-overlay hidden">
+        <aside class="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <div class="settings-header">
+                <h2 id="settings-title" data-i18n="settings.title"></h2>
+                <button type="button" id="settings-close" class="settings-close" data-i18n-aria="settings.close">✕</button>
+            </div>
+
+            <!-- 내 정보 -->
+            <section class="settings-section">
+                <p class="section-label" data-i18n="settings.profileLabel">MY PROFILE</p>
+
+                <div class="settings-profile">
+                    <div class="avatar" id="settings-avatar"></div>
+                    <div>
+                        <strong id="settings-name"></strong>
+                        <span id="settings-city"></span>
+                    </div>
+                </div>
+
+                <button type="button" id="change-location" class="settings-row">
+                    <span data-i18n="space.changeCity"></span>
+                    <span aria-hidden="true">›</span>
+                </button>
+            </section>
+
+            <!-- 지금 보고 있는 공간 -->
+            <section class="settings-section" id="settings-space-section">
+                <p class="section-label" data-i18n="settings.spaceLabel">THIS SPACE</p>
+
+                <strong class="settings-space-name" id="settings-space-name"></strong>
+                <p class="space-members-count" id="space-members-count"></p>
+
+                <div class="invite-box">
+                    <span data-i18n="space.inviteCode"></span>
+                    <strong id="invite-code">------</strong>
+                    <button type="button" id="copy-invite-code" class="small-button" data-i18n="common.copy"></button>
+                </div>
+
+                <button type="button" id="leave-space" class="settings-row danger">
+                    <span data-i18n="space.leave"></span>
+                    <span aria-hidden="true">›</span>
+                </button>
+            </section>
+
+            <section class="settings-section">
+                <button type="button" id="logout-button" class="settings-row">
+                    <span data-i18n="settings.logout"></span>
+                    <span aria-hidden="true">›</span>
+                </button>
+            </section>
+        </aside>
+    </div>
+
+    <main>
+        <!-- 메인 화면 -->
+        <section id="home-screen" class="hidden">
+            <section class="intro">
+                <!-- 공간 전환 (내가 참여 중인 공간 목록) -->
+                <select id="space-select" class="space-select" aria-label="Space"></select>
+
+                <h2 data-i18n-html="intro.title">A little closer,<br>even miles apart.</h2>
+                <p data-i18n="intro.sub"></p>
+            </section>
+
+            <!-- 구성원 프로필 (멤버 수만큼 app.js에서 카드 생성) -->
+            <section class="profiles" id="member-list"></section>
+
+            <!-- 3D 지구본 (globe.js) : 멤버가 사는 도시 + 지금 낮/밤 -->
+            <section class="globe-section" id="globe-section">
+                <p class="section-label" data-i18n="globe.label"></p>
+                <div class="globe" id="globe"></div>
+                <p class="globe-hint" data-i18n="globe.hint"></p>
+            </section>
+
+            <section class="call-status">
+                <p class="section-label" data-i18n="call.label">A GOOD TIME TO CALL</p>
+                <h3 id="call-status-title" data-i18n="call.checkingTitle">Checking...</h3>
+                <p id="call-status-description" data-i18n="call.checking"></p>
+            </section>
+
+            <!-- 다음 만남 -->
+            <section class="countdown">
+                <p class="section-label" data-i18n="meeting.label">OUR NEXT MEETING</p>
+                <h2 id="countdown-days">D - ?</h2>
+                <span id="meeting-date"></span>
+                <p class="meeting-message" id="meeting-message"></p>
+
+                <button type="button" id="meeting-edit-button" class="small-button"></button>
+
+                <form id="meeting-form" class="meeting-form hidden">
+                    <input type="date" name="meeting_date" id="meeting-date-input">
+                    <button type="submit" class="small-button save" data-i18n="common.save"></button>
+                    <button type="button" id="meeting-clear" class="small-button" data-i18n="common.clear"></button>
+                    <button type="button" id="meeting-cancel" class="small-button" data-i18n="common.cancel"></button>
+                </form>
+            </section>
+
+            <!-- 공유 게시판 -->
+            <section class="board">
+                <p class="section-label" data-i18n="board.label">OUR MOMENTS</p>
+                <h3 class="board-title" data-i18n="board.title"></h3>
+
+                <!-- 게시글 작성 -->
+                <form id="post-form" class="post-form">
+                    <textarea
+                        name="content"
+                        id="post-content"
+                        data-i18n-placeholder="board.placeholder"
+                        maxlength="1000"
+                        required
+                    ></textarea>
+
+                    <!-- 사진 미리보기 -->
+                    <div id="post-preview" class="image-preview hidden">
+                        <img id="post-preview-image" data-i18n-alt="board.previewAlt">
+                        <button type="button" id="post-preview-remove" class="preview-remove">✕</button>
+                    </div>
+
+                    <div class="post-form-actions">
+                        <label class="file-label">
+                            <span data-i18n="board.addPhoto"></span>
+                            <input type="file" name="image" id="post-image" accept="image/jpeg,image/png,image/gif,image/webp">
+                        </label>
+
+                        <span id="post-length" class="post-length">0 / 1000</span>
+
+                        <button type="submit" id="post-submit" data-i18n="board.submit"></button>
+                    </div>
+                </form>
+
+                <!-- 게시글 목록 -->
+                <div id="post-list" class="post-list"></div>
+                <p id="post-empty" class="post-empty hidden" data-i18n="board.empty"></p>
+            </section>
+        </section>
+
+        <!-- 내 도시 설정 화면 -->
+        <section id="location-screen" class="auth-screen hidden">
+            <h2 data-i18n="location.title">Where are you?</h2>
+            <p data-i18n-html="location.desc"></p>
+
+            <form id="city-search-form" class="search-box">
+                <input type="text" id="city-search-input" data-i18n-placeholder="location.placeholder" required>
+                <button type="submit" data-i18n="location.search"></button>
+            </form>
+
+            <button type="button" id="use-gps" class="gps-button" data-i18n="location.useGps"></button>
+            <small class="gps-note" data-i18n="location.gpsNote"></small>
+
+            <p id="city-message" class="setup-message"></p>
+            <ul id="city-results" class="city-results"></ul>
+
+            <button type="button" id="location-cancel" class="back-link hidden" data-i18n="common.cancel"></button>
+        </section>
+
+        <!-- 공간 만들기 / 참여하기 화면 -->
+        <section id="space-screen" class="auth-screen hidden">
+            <h2 data-i18n="spaceSetup.title">Our space</h2>
+            <p data-i18n-html="spaceSetup.desc"></p>
+
+            <div class="setup-card">
+                <h3 data-i18n="spaceSetup.createTitle"></h3>
+                <form id="space-create-form">
+                    <input type="text" name="space_name" data-i18n-placeholder="spaceSetup.namePlaceholder" maxlength="30" required>
+                    <button type="submit" data-i18n="spaceSetup.create"></button>
+                </form>
+            </div>
+
+            <div class="setup-divider"><span data-i18n="spaceSetup.or"></span></div>
+
+            <div class="setup-card">
+                <h3 data-i18n="spaceSetup.joinTitle"></h3>
+                <form id="space-join-form">
+                    <input type="text" name="invite_code" class="code-input" data-i18n-placeholder="spaceSetup.codePlaceholder" maxlength="6" autocomplete="off" required>
+                    <button type="submit" data-i18n="spaceSetup.join"></button>
+                </form>
+            </div>
+
+            <div class="setup-links">
+                <button type="button" id="space-back" class="back-link hidden" data-i18n="common.back"></button>
+                <button type="button" id="space-change-location" class="back-link" data-i18n="spaceSetup.changeCity"></button>
+            </div>
+        </section>
+
+        <!-- 로그인 화면 -->
+        <section id="login-screen" class="auth-screen hidden">
+            <h2 data-i18n="login.title">Welcome back!</h2>
+            <p data-i18n="login.desc"></p>
+
+            <form id="login-form">
+                <input type="text" name="user_id" data-i18n-placeholder="login.id">
+                <input type="password" name="user_password" data-i18n-placeholder="login.password">
+
+                <button type="submit" data-i18n="login.submit"></button>
+            </form>
+
+            <p>
+                <span data-i18n="login.noAccount"></span>
+                <button type="button" id="go-signup" data-i18n="login.goSignup"></button>
+            </p>
+
+            <button type="button" class="back-home" data-i18n="common.homeButton"></button>
+        </section>
+
+        <!-- 회원가입 화면 -->
+        <section id="signup-screen" class="auth-screen hidden">
+            <h2 data-i18n="signup.title">Join Closer</h2>
+            <p data-i18n="signup.desc"></p>
+
+            <form id="signup-form">
+                <div class="id-check-box">
+                    <input type="text" name="custom_id" id="signup-id" data-i18n-placeholder="login.id" required>
+                    <button type="button" id="check-id-button" data-i18n="signup.checkId"></button>
+                </div>
+
+                <p id="id-check-message"></p>
+                <input type="password" name="custom_pwd" data-i18n-placeholder="login.password" required>
+                <input type="password" name="custom_pwd_check" data-i18n-placeholder="signup.passwordCheck" required>
+                <input type="text" name="custom_name" data-i18n-placeholder="signup.name" required>
+                <input type="date" name="custom_birth" required>
+
+                <div class="gender-box">
+                    <label>
+                        <input type="radio" name="custom_gender" value="남성" required>
+                        <span data-i18n="signup.male"></span>
+                    </label>
+                    <label>
+                        <input type="radio" name="custom_gender" value="여성">
+                        <span data-i18n="signup.female"></span>
+                    </label>
+                    <label>
+                        <input type="radio" name="custom_gender" value="공개안함">
+                        <span data-i18n="signup.private"></span>
+                    </label>
+                </div>
+
+                <input type="tel" name="custom_phone" data-i18n-placeholder="signup.phone" required>
+                <input type="email" name="custom_email" data-i18n-placeholder="signup.email" required>
+
+                <button type="submit" data-i18n="signup.submit"></button>
+            </form>
+
+            <p>
+                <span data-i18n="signup.hasAccount"></span>
+                <button type="button" id="go-login" data-i18n="signup.goLogin"></button>
+            </p>
+
+            <button type="button" class="back-home" data-i18n="common.homeButton"></button>
+        </section>
+    </main>
+
+    <!-- 오늘 기분 고르기 (내 카드의 기분 버튼을 누르면 열림) -->
+    <div id="mood-picker" class="mood-picker hidden" role="dialog" aria-labelledby="mood-picker-title">
+        <p id="mood-picker-title" class="mood-picker-title" data-i18n="mood.title"></p>
+        <div id="mood-options" class="mood-options"></div>
+        <button type="button" id="mood-clear" class="small-button" data-i18n="mood.clear"></button>
+    </div>
+
+    <!-- 채팅 열기 버튼 (메인 화면 오른쪽 아래) -->
+    <button type="button" id="chat-button" class="chat-button hidden" data-i18n-aria="chat.open">
+        💬
+        <span id="chat-unread" class="chat-unread hidden">0</span>
+    </button>
+
+    <!-- 채팅 창 -->
+    <section id="chat-panel" class="chat-panel hidden" role="dialog" aria-labelledby="chat-title">
+        <div class="chat-header">
+            <div>
+                <h2 id="chat-title" data-i18n="chat.title"></h2>
+                <span id="chat-online-count" class="chat-online-count"></span>
+            </div>
+            <button type="button" id="chat-close" class="settings-close" data-i18n-aria="settings.close">✕</button>
+        </div>
+
+        <!-- 메시지 목록 (chat.js에서 채움) -->
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <p id="chat-empty" class="chat-empty hidden" data-i18n="chat.empty"></p>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" rows="1" maxlength="600" data-i18n-placeholder="chat.placeholder"></textarea>
+            <button type="submit" id="chat-send" data-i18n="chat.send"></button>
+        </form>
+    </section>
+
+    <!-- 하단 문구 -->
+    <footer>
+        <p data-i18n="footer.text">Made with a little love, wherever we are.</p>
+    </footer>
+
+<!-- 3D 라이브러리 Three.js (지구본) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+
+<script src="js/i18n.js"></script>    <!-- 번역 -->
+<script src="js/app.js"></script>     <!-- 메인 화면, 공간, 설정 -->
+<script src="js/board.js"></script>   <!-- 게시판 -->
+<script src="js/chat.js"></script>    <!-- 채팅, 온라인 상태 -->
+<script src="js/globe.js"></script>   <!-- 3D 지구본 -->
+<script src="js/script.js"></script>  <!-- 로그인, 회원가입 -->
+
+
+</body>
+</html>
