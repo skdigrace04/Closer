@@ -4,9 +4,11 @@
 
 2026-2 웹프로그래밍 프로젝트
 
-<!-- 📌 여기에 대표 스크린샷/GIF를 넣어주세요 (지구본 메인 화면, 채팅, 게시판) -->
-<!-- ![메인 화면](docs/main.png) -->
+<br>
 
+<img width="903" height="505" alt="image" src="https://github.com/user-attachments/assets/45bba825-72b1-4a17-99d9-72baf1daa9f4" />
+
+<br>
 <br>
 
 ## 소개
